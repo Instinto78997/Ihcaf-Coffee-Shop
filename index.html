@@ -1,18 +1,530 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles.css">
-    <title>Colored Boxes</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IHCAFE Coffee Shop — Primera cafetería institucional del Instituto Hondureño del Café en Tegucigalpa. Café de especialidad tostado en casa, desayunos, paninis, cortes gourmet y reservaciones.">
+  <meta name="theme-color" content="#162A22">
+  <title>IHCAFE Coffee Shop | Cafetería Institucional y Especialidad — Tegucigalpa</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
 <body>
-    <div class="color-grid">
-        <div class="color-box color1"></div>
-        <div class="color-box color2"></div>
-        <div class="color-box color3"></div>
-        <div class="color-box color4"></div>
-        <div class="color-box color5"></div>
+  <a class="skip-link" href="#contenido-principal">Ir al contenido principal</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="IHCAFE Coffee Shop, ir al inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="1" width="26" height="26" rx="4" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M9 19C9 14.5 11.5 10.5 14 8.5C16.5 10.5 19 14.5 19 19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M14 8.5V20.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+            <path d="M8 21.5H20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">IHCAFE</span>
+          <span class="brand-subtitle">Coffee Shop</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="#origen" class="nav-link">Origen</a></li>
+          <li><a href="#menu" class="nav-link">Menú</a></li>
+          <li><a href="#experiencias" class="nav-link">Experiencias</a></li>
+          <li><a href="#reservaciones" class="nav-link">Reservaciones</a></li>
+          <li><a href="#ubicacion" class="nav-link">Ubicación</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <span class="status-pill" id="live-status-pill" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="live-status-text">Consultando horario</span>
+        </span>
+        <a href="#reservaciones" class="btn btn-primary btn-sm">Reservar mesa</a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Abrir menú de navegación">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
     </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav aria-label="Menú móvil">
+        <ul class="mobile-nav-list">
+          <li><a href="#origen" class="mobile-nav-link">Origen y Regiones</a></li>
+          <li><a href="#menu" class="mobile-nav-link">Carta Gastronómica</a></li>
+          <li><a href="#experiencias" class="mobile-nav-link">Experiencias y Salas</a></li>
+          <li><a href="#reservaciones" class="mobile-nav-link">Reservaciones</a></li>
+          <li><a href="#ubicacion" class="mobile-nav-link">Ubicación y Horarios</a></li>
+        </ul>
+        <div class="mobile-drawer-footer">
+          <a href="#reservaciones" class="btn btn-primary btn-block">Solicitar reservación</a>
+          <a href="https://www.instagram.com/ihcafecoffeeshophn/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-block">Instagram @ihcafecoffeeshophn</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Instituto Hondureño del Café · Tegucigalpa</p>
+          <h1 class="hero-title">El grano de oro hondureño, tostado y servido en su casa institucional.</h1>
+          <p class="hero-lead">
+            Primera cafetería institucional del IHCAFE. Reunimos micro-lotes de las seis regiones cafetaleras de Honduras, métodos de extracción de precisión y una cocina formal pensada para encuentros ejecutivos, catas y pausas cotidianas.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#reservaciones" class="btn btn-primary">Reservar mesa o sala</a>
+            <a href="#menu" class="btn btn-outline">Explorar la carta</a>
+          </div>
+
+          <dl class="hero-metrics">
+            <div class="metric-item">
+              <dt>Regiones de origen</dt>
+              <dd>6 denominaciones</dd>
+            </div>
+            <div class="metric-item">
+              <dt>Tueste artesanal</dt>
+              <dd>En casa</dd>
+            </div>
+            <div class="metric-item">
+              <dt>Horario semanal</dt>
+              <dd>Lun–Sáb · 7:00 a.m.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-media">
+          <aside class="hero-dossier" aria-label="Ficha de barra institucional">
+            <div class="dossier-top">
+              <span class="dossier-tag">Barra Institucional · Tegucigalpa</span>
+              <span class="dossier-code">IHCAFE / HN</span>
+            </div>
+            <div class="dossier-emblem" aria-hidden="true">
+              <svg viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="dossier-svg">
+                <rect x="0.75" y="0.75" width="318.5" height="198.5" rx="7.25" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+                <circle cx="160" cy="100" r="64" stroke="currentColor" stroke-opacity="0.18" stroke-width="1.25"/>
+                <circle cx="160" cy="100" r="46" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.25" stroke-dasharray="4 4"/>
+                <path d="M160 44C138 64 134 94 146 122C152 135 160 148 160 156C160 148 168 135 174 122C186 94 182 64 160 44Z" stroke="#C9825E" stroke-width="1.75"/>
+                <path d="M160 46C155 72 165 102 158 154" stroke="#C9825E" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="36" y1="100" x2="88" y2="100" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"/>
+                <line x1="232" y1="100" x2="284" y2="100" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"/>
+                <circle cx="88" cy="100" r="2.5" fill="#C9825E"/>
+                <circle cx="232" cy="100" r="2.5" fill="#C9825E"/>
+              </svg>
+            </div>
+            <div class="dossier-body">
+              <p class="dossier-label">Cosecha destacada en barra</p>
+              <h2 class="dossier-heading">Montecillos &amp; Copán · Tueste Medio</h2>
+              <p class="dossier-copy">
+                Extracción calibrada en espresso y métodos filtrados V60 / Chemex. Notas de chocolate oscuro, caramelo tostado y cítricos finos.
+              </p>
+            </div>
+            <div class="dossier-footer">
+              <span>Edificio Asterio Reyes · Blvd. Centroamérica</span>
+              <a href="https://www.instagram.com/ihcafecoffeeshophn/" target="_blank" rel="noopener noreferrer">@ihcafecoffeeshophn</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Origen y Regiones -->
+    <section class="section section-alt" id="origen">
+      <div class="container">
+        <div class="section-header split-header">
+          <div>
+            <p class="eyebrow">Identidad y Trazabilidad</p>
+            <h2 class="section-title">Seis regiones cafetaleras en una sola barra</h2>
+          </div>
+          <p class="section-desc">
+            Cada taza proviene de fincas seleccionadas y tostadas en nuestras instalaciones para resaltar el perfil sensorial propio de cada altitud hondureña. Seleccione una región para consultar su perfil en barra.
+          </p>
+        </div>
+
+        <div class="regions-layout">
+          <div class="region-selector" role="tablist" aria-label="Regiones cafetaleras de Honduras" id="region-tabs">
+            <!-- Populated by js/main.js -->
+          </div>
+          <article class="region-detail-card" id="region-detail" role="tabpanel" aria-live="polite">
+            <!-- Populated by js/main.js -->
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menú -->
+    <section class="section" id="menu">
+      <div class="container">
+        <div class="section-header split-header">
+          <div>
+            <p class="eyebrow">Carta Gastronómica</p>
+            <h2 class="section-title">Café de especialidad, desayunos y cocina bistró</h2>
+          </div>
+          <p class="section-desc">
+            Desde espresso clásico y métodos filtrados hasta paninis artesanales, repostería fina y cortes gourmet seleccionados. Precios expresados en Lempiras (L.) sujetos a disponibilidad de temporada.
+          </p>
+        </div>
+
+        <div class="menu-editorial-banner">
+          <div class="menu-banner-media">
+            <img src="assets/culinary-table.jpg" alt="Capuchino de especialidad, panini artesanal y cheesecake horneado sobre mesa de piedra y madera" width="760" height="520" loading="lazy">
+          </div>
+          <div class="menu-banner-copy">
+            <p class="eyebrow">Selección de la casa</p>
+            <h3>Maridaje institucional de mañana y tarde</h3>
+            <p>
+              Nuestra cocina acompaña el carácter de cada tueste: panadería horneada del día, quesos fundidos en paninis de masa madre, entradas para compartir y postres de vitrina elaborados para equilibrar la acidez brillante del café de altura.
+            </p>
+            <div class="menu-banner-meta">
+              <span>Servicio continuo de cocina</span>
+              <span>Opciones para reuniones</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-controls" aria-label="Filtros del menú">
+          <div class="category-tabs" role="tablist" aria-label="Categorías del menú" id="menu-category-tabs">
+            <!-- Populated by js/main.js -->
+          </div>
+
+          <div class="menu-search-wrap">
+            <label for="menu-search" class="sr-only">Buscar en el menú</label>
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="search" id="menu-search" class="menu-search-input" placeholder="Buscar bebida, panini, corte o nota..." autocomplete="off">
+          </div>
+        </div>
+
+        <p class="menu-results-meta" id="menu-results-meta" aria-live="polite"></p>
+
+        <div class="menu-grid" id="menu-grid">
+          <!-- Populated by js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Experiencias y Salas -->
+    <section class="section section-dark" id="experiencias">
+      <div class="container">
+        <div class="section-header split-header">
+          <div>
+            <p class="eyebrow eyebrow-light">Cultura y Hospitalidad</p>
+            <h2 class="section-title">Más allá de la taza: espacios y formación técnica</h2>
+          </div>
+          <p class="section-desc section-desc-light">
+            Como brazo abierto al público del Instituto Hondureño del Café, ofrecemos experiencias guiadas y espacios formales para grupos, empresas y entusiastas del grano.
+          </p>
+        </div>
+
+        <div class="experiences-grid">
+          <article class="exp-card">
+            <div class="exp-number">01</div>
+            <h3>Catas abiertas y sensoriales</h3>
+            <p>
+              Sesiones guiadas bajo protocolos de catación institucional para descubrir notas de aroma, cuerpo, acidez y dulzor en cosechas recientes de todo el país.
+            </p>
+            <ul class="exp-list">
+              <li>Cupo para grupos de 4 a 12 personas</li>
+              <li>Comparativa de 4 regiones hondureñas</li>
+            </ul>
+            <a href="#reservaciones" class="exp-link" data-reserve-type="Cata o taller de café">Solicitar fecha de cata</a>
+          </article>
+
+          <article class="exp-card">
+            <div class="exp-number">02</div>
+            <h3>Talleres de métodos de filtrado</h3>
+            <p>
+              Prácticas personalizadas de extracción manual en V60, Chemex, Kalita y prensa francesa, calibrando molienda, temperatura y proporción agua-café.
+            </p>
+            <ul class="exp-list">
+              <li>Incluye material e insumos de barra</li>
+              <li>Ideal para principiantes y aficionados</li>
+            </ul>
+            <a href="#reservaciones" class="exp-link" data-reserve-type="Cata o taller de café">Reservar taller</a>
+          </article>
+
+          <article class="exp-card">
+            <div class="exp-number">03</div>
+            <h3>Salas ejecutivas y eventos</h3>
+            <p>
+              Espacios privados equipados para juntas directivas, presentaciones institucionales y desayunos corporativos con servicio directo de cafetería y cocina.
+            </p>
+            <ul class="exp-list">
+              <li>Ambiente reservado y conectividad</li>
+              <li>Paquetes de coffee break y almuerzo</li>
+            </ul>
+            <a href="#reservaciones" class="exp-link" data-reserve-type="Sala ejecutiva">Cotizar sala ejecutiva</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reservaciones -->
+    <section class="section" id="reservaciones">
+      <div class="container">
+        <div class="reservation-layout">
+          <div class="reservation-info">
+            <p class="eyebrow">Atención y Reservaciones</p>
+            <h2 class="section-title">Coordine su mesa, sala ejecutiva o sesión de cata</h2>
+            <p class="section-desc">
+              Para visitas cotidianas atendemos por orden de llegada. Si desea asegurar mesa para un grupo, reservar una sala ejecutiva o coordinar una cata guiada, complete su solicitud y genere su comprobante inmediato.
+            </p>
+
+            <div class="contact-cards">
+              <div class="contact-card">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                </span>
+                <div>
+                  <span class="contact-label">Línea institucional IHCAFE</span>
+                  <a href="tel:+50422327100" class="contact-value">+504 2232-7100</a>
+                </div>
+              </div>
+
+              <div class="contact-card">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                  </svg>
+                </span>
+                <div>
+                  <span class="contact-label">Canal oficial en redes</span>
+                  <a href="https://www.instagram.com/ihcafecoffeeshophn/" target="_blank" rel="noopener noreferrer" class="contact-value">@ihcafecoffeeshophn</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="saved-reservation-box" id="saved-reservation-box" hidden>
+              <div class="saved-header">
+                <span class="saved-badge">Última solicitud registrada</span>
+                <button type="button" class="btn-text" id="clear-saved-reservation">Limpiar</button>
+              </div>
+              <p class="saved-summary" id="saved-reservation-summary"></p>
+            </div>
+          </div>
+
+          <div class="reservation-panel">
+            <form id="reservation-form" class="reservation-form" novalidate>
+              <div class="form-grid">
+                <div class="form-field form-field-full">
+                  <label for="res-name">Nombre completo <span class="req">*</span></label>
+                  <input type="text" id="res-name" name="name" placeholder="Ej. Alejandro Mendoza" required autocomplete="name">
+                  <span class="field-error" id="err-name" aria-live="polite"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="res-phone">Teléfono / WhatsApp <span class="req">*</span></label>
+                  <input type="tel" id="res-phone" name="phone" placeholder="+504 9900-0000" required autocomplete="tel">
+                  <span class="field-error" id="err-phone" aria-live="polite"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="res-email">Correo electrónico <span class="req">*</span></label>
+                  <input type="email" id="res-email" name="email" placeholder="nombre@empresa.hn" required autocomplete="email">
+                  <span class="field-error" id="err-email" aria-live="polite"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="res-type">Tipo de solicitud <span class="req">*</span></label>
+                  <select id="res-type" name="type" required>
+                    <option value="Mesa en cafetería">Mesa en cafetería</option>
+                    <option value="Sala ejecutiva">Sala ejecutiva</option>
+                    <option value="Cata o taller de café">Cata o taller de café</option>
+                    <option value="Evento privado">Evento privado</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="res-guests">Personas <span class="req">*</span></label>
+                  <select id="res-guests" name="guests" required>
+                    <option value="1 persona">1 persona</option>
+                    <option value="2 personas" selected>2 personas</option>
+                    <option value="3 a 4 personas">3 a 4 personas</option>
+                    <option value="5 a 8 personas">5 a 8 personas</option>
+                    <option value="9 a 15 personas">9 a 15 personas</option>
+                    <option value="Más de 15 personas">Más de 15 personas</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="res-date">Fecha <span class="req">*</span></label>
+                  <input type="date" id="res-date" name="date" required>
+                  <span class="field-error" id="err-date" aria-live="polite"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="res-time">Horario disponible <span class="req">*</span></label>
+                  <select id="res-time" name="time" required>
+                    <!-- Populated dynamically by js/main.js based on weekday/Saturday -->
+                  </select>
+                  <span class="field-error" id="err-time" aria-live="polite"></span>
+                </div>
+
+                <div class="form-field form-field-full">
+                  <label for="res-zone">Preferencia de ambiente</label>
+                  <select id="res-zone" name="zone">
+                    <option value="Sin preferencia">Sin preferencia</option>
+                    <option value="Salón principal">Salón principal</option>
+                    <option value="Barra de métodos">Barra de métodos</option>
+                    <option value="Área exterior">Área exterior</option>
+                    <option value="Sala ejecutiva privada">Sala ejecutiva privada</option>
+                  </select>
+                </div>
+
+                <div class="form-field form-field-full">
+                  <label for="res-notes">Notas especiales, alergias o requerimientos</label>
+                  <textarea id="res-notes" name="notes" rows="3" placeholder="Indique si requiere equipo audiovisual, menú específico o consideraciones alimentarias..."></textarea>
+                </div>
+              </div>
+
+              <div class="form-footer">
+                <p class="form-disclaimer">
+                  Horario de atención: Lunes a Viernes de 7:00 a.m. a 7:00 p.m. · Sábados de 9:00 a.m. a 6:00 p.m. · Domingos cerrado.
+                </p>
+                <button type="submit" class="btn btn-primary btn-block">Generar solicitud de reservación</button>
+              </div>
+            </form>
+
+            <div class="reservation-receipt" id="reservation-receipt" hidden aria-live="polite">
+              <div class="receipt-header">
+                <span class="receipt-check" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </span>
+                <div>
+                  <p class="receipt-kicker">Solicitud preparada</p>
+                  <h3 class="receipt-title">Código <span id="receipt-code"></span></h3>
+                </div>
+              </div>
+
+              <dl class="receipt-details" id="receipt-details"></dl>
+
+              <p class="receipt-note">
+                Para finalizar la confirmación con el equipo de IHCAFE Coffee Shop, copie su resumen y envíelo por mensaje directo a <strong>@ihcafecoffeeshophn</strong> o comuníquese al <strong>+504 2232-7100</strong>.
+              </p>
+
+              <div class="receipt-actions">
+                <button type="button" class="btn btn-primary" id="copy-receipt-btn">Copiar resumen</button>
+                <a href="https://www.instagram.com/ihcafecoffeeshophn/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Abrir Instagram</a>
+                <button type="button" class="btn btn-text" id="new-reservation-btn">Nueva solicitud</button>
+              </div>
+              <p class="copy-feedback" id="copy-feedback" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ubicación y Horarios -->
+    <section class="section section-alt" id="ubicacion">
+      <div class="container">
+        <div class="location-grid">
+          <div class="location-details">
+            <p class="eyebrow">Visítenos en Tegucigalpa</p>
+            <h2 class="section-title">Ubicación y horarios de atención</h2>
+
+            <div class="info-blocks">
+              <div class="info-block">
+                <h3>Dirección exacta</h3>
+                <p>
+                  Edificio Asterio Reyes, instalaciones principales del Instituto Hondureño del Café (IHCAFE).<br>
+                  Colonia Luis Landa, costado norte del edificio del IPM (calle atrás de Emisoras Unidas), Boulevard Centroamérica, Tegucigalpa, Honduras.
+                </p>
+              </div>
+
+              <div class="info-block">
+                <h3>Horario regular</h3>
+                <ul class="hours-list">
+                  <li><span>Lunes a Viernes</span><span>7:00 a.m. – 7:00 p.m.</span></li>
+                  <li><span>Sábados</span><span>9:00 a.m. – 6:00 p.m.</span></li>
+                  <li><span>Domingos</span><span>Cerrado</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="location-actions">
+              <a href="https://www.google.com/maps/search/?api=1&query=IHCAFE+Edificio+Asterio+Reyes+Tegucigalpa+Honduras" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Ver en Google Maps</a>
+              <a href="tel:+50422327100" class="btn btn-outline">Llamar al +504 2232-7100</a>
+            </div>
+          </div>
+
+          <aside class="location-card" aria-label="Ficha de referencia rápida">
+            <div class="location-card-inner">
+              <p class="eyebrow eyebrow-light">Referencia institucional</p>
+              <h3>Estacionamiento y acceso</h3>
+              <p>
+                Contamos con acceso controlado en el complejo institucional del IHCAFE, ideal para visitas ejecutivas, reuniones de trabajo y clientes de la cafetería.
+              </p>
+              <hr class="divider-light">
+              <div class="quick-links-grid">
+                <div>
+                  <span class="ql-label">Instagram oficial</span>
+                  <a href="https://www.instagram.com/ihcafecoffeeshophn/" target="_blank" rel="noopener noreferrer" class="ql-link">@ihcafecoffeeshophn</a>
+                </div>
+                <div>
+                  <span class="ql-label">Teléfono central</span>
+                  <a href="tel:+50422327100" class="ql-link">+504 2232-7100</a>
+                </div>
+                <div>
+                  <span class="ql-label">Ciudad</span>
+                  <span class="ql-text">Tegucigalpa, M.D.C.</span>
+                </div>
+                <div>
+                  <span class="ql-label">Especialidad</span>
+                  <span class="ql-text">Café de Honduras</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-title">IHCAFE Coffee Shop</span>
+        <p>Primera cafetería institucional del Instituto Hondureño del Café. Promoviendo la cultura del grano hondureño desde Tegucigalpa.</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Enlaces del pie de página">
+        <a href="#origen">Origen</a>
+        <a href="#menu">Menú</a>
+        <a href="#experiencias">Experiencias</a>
+        <a href="#reservaciones">Reservaciones</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a href="https://www.instagram.com/ihcafecoffeeshophn/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="current-year"></span> IHCAFE Coffee Shop · Tegucigalpa, Honduras.</p>
+      <p>Información basada en la propuesta oficial de @ihcafecoffeeshophn.</p>
+    </div>
+  </footer>
 </body>
 </html>
